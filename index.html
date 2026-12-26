@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matematika o‘yinlari — Charos Art Design</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(160deg,#fff6e6,#ffe3c2);color:#3b1f2f;min-height:100vh}
+.w{max-width:560px;margin:0 auto;padding:28px 18px}
+h1{text-align:center;font-size:clamp(30px,8vw,42px);margin:0;background:linear-gradient(90deg,#c8323c,#f2762e,#2fa35a,#167e86);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{text-align:center;color:#7a5a62;margin:6px 0 22px;font-weight:600}
+a{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;font-weight:800;font-size:22px;padding:16px 20px;border-radius:22px;margin-bottom:14px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+a span{font-size:34px}
+a small{display:block;font-size:15px;font-weight:600;opacity:.9}
+.g1{background:linear-gradient(180deg,#ff7fb2,#d6337a)}.g2{background:linear-gradient(180deg,#ffa45c,#f2762e)}
+.soon{text-align:center;color:#7a5a62;font-weight:700;margin-top:10px}
+.b{text-align:center;color:#d2602a;font-weight:700;margin-top:24px}
+</style></head><body><div class="w">
+<h1>🔢 Matematika</h1><p>Qaysi o‘yinni o‘ynaymiz?</p>
+<a class="g1" href="?g=01"><span>⚽</span><div>1. Koptokni sana!</div></a>
+<a class="g2" href="?g=02"><span>🍎</span><div>2. Savatga sol!</div></a>
+<a class="g1" href="?g=03"><span>🐑</span><div>3. Qo‘zichoqlarni sana!</div></a>
+<a class="g2" href="?g=04"><span>🫓</span><div>4. Tandirdan issiq nonlar</div></a>
+<a class="g1" href="?g=05"><span>📿</span><div>5. Munchoqlarni ter!</div></a>
+<a class="g2" href="?g=06"><span>🐥</span><div>6. Jo‘jalar qatori</div></a>
+<a class="g1" href="?g=07"><span>🫖</span><div>7. Oysha mehmon kutyapti</div></a>
+<a class="g2" href="?g=08"><span>🧺</span><div>8. Bozorda qo‘shamiz</div></a>
+<a class="g1" href="?g=09"><span>🐦</span><div>9. Qushchalar uchib ketdi</div></a>
+<a class="g2" href="?g=10"><span>🏁</span><div>10. Matematik poyga</div></a>
+<div class="b">✨ Charos Art Design · @charos_art.ai ✨</div>
+</div><div id="gate" style="position:fixed;inset:0;z-index:99;background:#fff3e0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;font-family:sans-serif">
+<h2 style="color:#e8590c">🔒 Matematika o‘yinlari</h2><p>Kodingizni kiriting</p>
+<input id="c" placeholder="MAT-XXXXXXXX" autocomplete="off" style="font-size:20px;padding:12px;text-align:center;text-transform:uppercase;border:2px solid #ffa94d;border-radius:12px;width:260px;max-width:90%">
+<button id="b" style="font-size:18px;padding:12px 40px;border:0;border-radius:12px;background:#e8590c;color:#fff">Kirish</button>
+<p id="m" style="color:#c92a2a"></p><small>@charos_art.ai</small></div>
+<script>
+(()=>{
+const API="https://matematika-license.charosss058.workers.dev/";
+const $=i=>document.getElementById(i), g=new URLSearchParams(location.search).get('g');
+let key=null,dev=null;
+try{key=localStorage.getItem('mk');dev=localStorage.getItem('md');
+if(!dev){dev=Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem('md',dev)}}catch(e){}
+const gate=()=>$('gate').style.display='flex';
+async function open_(){
+ try{
+  const d=new Uint8Array(await (await fetch('g'+g+'.bin')).arrayBuffer());
+  const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(key),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  let h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)));
+  h=h.replace(/<\/body>(?![\s\S]*<\/body>)/i,'<a href="index.html" style="position:fixed;left:8px;bottom:8px;z-index:99999;background:#fff;border-radius:50%;padding:8px 10px;text-decoration:none;font-size:20px">🏠</a></body>');
+  document.open();document.write(h);document.close();
+ }catch(e){gate();$('m').textContent='O‘yin ochilmadi. Internetni tekshiring.'}
+}
+$('b').onclick=async()=>{
+ if(!dev){$('m').textContent='Oddiy (maxfiy bo‘lmagan) brauzerda oching.';return}
+ $('m').textContent='Tekshirilmoqda...';
+ try{
+  const r=await (await fetch(API,{method:'POST',body:JSON.stringify({code:$('c').value,device:dev})})).json();
+  if(!r.ok){$('m').textContent='Kod noto‘g‘ri yoki 2 ta qurilmada ishlatilgan.';return}
+  key=r.key;localStorage.setItem('mk',key);$('gate').style.display='none';$('m').textContent='';if(g)open_();
+ }catch(e){$('m').textContent='Ulanib bo‘lmadi. Internetni tekshiring.'}
+};
+if(!key)gate();else if(g)open_();
+})();
+</script>
+</body></html>
